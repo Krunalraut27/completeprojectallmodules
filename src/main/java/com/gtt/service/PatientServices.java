@@ -19,8 +19,10 @@ public class PatientServices {
     @Autowired
     private PatientRepository patientRepository;
 
+    
 
-    private final SparkSession sparkSession;
+//    @Autowired
+    private SparkSession sparkSession;
 
     public PatientServices(SparkSession sparkSession)
     {
@@ -41,26 +43,26 @@ public class PatientServices {
     public ResponseEntity<?> getAllPatient()
     {
         try {
-//            List<Patients> allPatient = patientRepository.findAll();
-//
-//            Dataset<Row> dataFrame = sparkSession.createDataFrame(allPatient, Patients.class);
-//
+            List<Patients> allPatient = patientRepository.findAll();
+
+            Dataset<Row> dataFrame = sparkSession.createDataFrame(allPatient, Patients.class);
+
 //            if(allPatient==null || allPatient.size()<1)
 //            {
 //                return ResponseEntity.badRequest().body("No record Found");
 //            }
 //            else
 //            {
-//                return ResponseEntity.status(200).body(dataFrame);
+//                return ResponseEntity.status(200).body(allPatient);
 //            }
 
-            // Step 1: Read directly from MySQL
+//             Step 1: Read directly from MySQL
             Dataset<Row> df = sparkSession.read()
                     .format("jdbc")
                     .option("url", "jdbc:mysql://localhost:3306/mydb")
                     .option("dbtable", "patient")
                     .option("user", "root")
-                    .option("password", "password")
+                    .option("password", "admin")
                     .option("driver", "com.mysql.cj.jdbc.Driver")
                     .load();
 
